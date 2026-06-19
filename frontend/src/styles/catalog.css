@@ -1,0 +1,749 @@
+/* ============================================================
+   CATALOGUE MODERNE — Cartes avec couvertures, filtres catégories
+   ============================================================ */
+
+/* Grille moderne */
+.books-grid-modern {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Carte de livre moderne */
+.book-card-modern {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.book-card-modern:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-primary);
+}
+
+/* Cover */
+.book-card-modern__cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.book-card-modern__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.book-card-modern:hover .book-card-modern__cover img {
+  transform: scale(1.04);
+}
+
+.book-card-modern__cover-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-gold));
+}
+
+.book-card-modern__cover-letter {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  color: var(--text-inverse);
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+/* Badges sur la cover */
+.book-card-modern__category {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  padding: 0.3rem 0.7rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.book-card-modern__status {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-inverse);
+}
+
+.book-card-modern__status.is-ok  { background: var(--accent-primary); }
+.book-card-modern__status.is-out { background: var(--accent-burgundy); }
+
+/* Corps */
+.book-card-modern__body {
+  padding: 1.25rem 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.book-card-modern__id {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+}
+
+.book-card-modern__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.book-card-modern__author {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.book-card-modern__desc {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0.4rem 0;
+}
+
+.book-card-modern__meta {
+  display: flex;
+  gap: 0.75rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.book-card-modern__meta span::after {
+  content: " ·";
+  margin-left: 0.5rem;
+}
+.book-card-modern__meta span:last-child::after { content: ""; }
+
+.book-card-modern__body .btn {
+  margin-top: auto;
+}
+
+/* ============================================================
+   FILTRE CATÉGORIES
+   ============================================================ */
+.category-filter {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 1.25rem 0 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.95rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.category-chip:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.category-chip.is-active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+.category-chip__count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  background: rgba(0,0,0,0.08);
+  border-radius: 0;
+}
+
+.category-chip.is-active .category-chip__count {
+  background: rgba(255,255,255,0.2);
+}
+
+/* ============================================================
+   MODAL DÉTAILS LIVRE
+   ============================================================ */
+.book-detail-modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent-primary);
+  max-width: 900px;
+  width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 0;
+}
+
+.book-detail-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.2s;
+}
+
+.book-detail-modal__close:hover {
+  background: var(--accent-burgundy);
+  color: var(--text-inverse);
+  border-color: var(--accent-burgundy);
+}
+
+.book-detail-modal__layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2.5rem;
+  padding: 2.5rem;
+}
+
+.book-detail-modal__cover-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.book-detail-modal__cover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.book-detail-modal__cover-placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem;
+  color: var(--text-inverse);
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.book-detail-modal__info { display: flex; flex-direction: column; gap: 1rem; }
+
+.book-detail-modal__category {
+  align-self: flex-start;
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  padding: 0.35rem 0.85rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.book-detail-modal__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.book-detail-modal__author {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.book-detail-modal__meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem 1.5rem;
+  margin: 1rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.book-detail-modal__meta > div { display: flex; flex-direction: column; gap: 0.15rem; }
+.book-detail-modal__meta dt {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.book-detail-modal__meta dd {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.book-detail-modal__section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin: 0.5rem 0 0.3rem;
+}
+
+.book-detail-modal__description {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ============================================================
+   FORMULAIRE ADMIN
+   ============================================================ */
+.admin-book-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent-primary);
+  padding: 2rem 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin-book-form__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.admin-book-form__subtitle {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: -0.5rem 0 0;
+}
+
+.admin-book-form__grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 2rem;
+}
+
+.admin-book-form__dropzone {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--bg-elevated);
+  border: 2px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.admin-book-form__dropzone.is-drag {
+  border-color: var(--accent-primary);
+  background: var(--accent-light);
+}
+
+.admin-book-form__dropzone.has-image {
+  border-style: solid;
+  padding: 0;
+  background: var(--bg-card);
+}
+
+.admin-book-form__dropzone-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.admin-book-form__dropzone-hint {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.admin-book-form__preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-book-form__remove {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  background: var(--accent-burgundy);
+  color: var(--text-inverse);
+  border: none;
+  padding: 0.35rem 0.7rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-book-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-book-form__field { display: flex; flex-direction: column; gap: 0.35rem; }
+
+.admin-book-form__field label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.admin-book-form__field input,
+.admin-book-form__field select,
+.admin-book-form__field textarea {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.85rem;
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  color: var(--text-primary);
+  outline: none;
+  border-radius: 0;
+  transition: border-color 0.2s;
+}
+
+.admin-book-form__field input:focus,
+.admin-book-form__field select:focus,
+.admin-book-form__field textarea:focus {
+  border-color: var(--accent-primary);
+}
+
+.admin-book-form__field--full { width: 100%; }
+
+.admin-book-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-book-form__grid       { grid-template-columns: 1fr; }
+  .book-detail-modal__layout   { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.5rem; }
+  .book-detail-modal__title    { font-size: 1.7rem; }
+  .book-detail-modal__meta     { grid-template-columns: 1fr; }
+  .books-grid-modern           { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+/* ============================================================
+   CRUD ADMIN — Boutons Edit / Delete dans BookList
+   ============================================================ */
+
+.book-card__qr-btn--danger {
+  color: var(--accent-burgundy) !important;
+  border-color: var(--accent-burgundy) !important;
+}
+.book-card__qr-btn--danger:hover:not(:disabled) {
+  background: var(--accent-burgundy) !important;
+  color: var(--text-inverse) !important;
+}
+
+.btn--danger-outline {
+  background: transparent;
+  color: var(--accent-burgundy);
+  border: 1px solid var(--accent-burgundy);
+}
+.btn--danger-outline:hover:not(:disabled) {
+  background: var(--accent-burgundy);
+  color: var(--text-inverse);
+}
+.btn--danger-outline:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   MODAL META — Couverture & informations (admin Web3)
+   ============================================================ */
+.meta-modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent-primary);
+  width: 100%;
+  max-width: 760px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.meta-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.75rem 2rem 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.meta-modal__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.25rem;
+}
+
+.meta-modal__subtitle {
+  font-family: 'EB Garamond', serif;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.meta-modal__close {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.meta-modal__close:hover {
+  background: var(--accent-burgundy);
+  color: var(--text-inverse);
+  border-color: var(--accent-burgundy);
+}
+
+.meta-modal__form {
+  padding: 1.5rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.meta-modal__grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.75rem;
+}
+
+/* Dropzone simple et fiable */
+.meta-dropzone {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: 220px;
+  background: var(--bg-elevated);
+  border: 2px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  overflow: hidden;
+}
+.meta-dropzone:hover {
+  border-color: var(--accent-primary);
+}
+.meta-dropzone.has-image {
+  border-style: solid;
+  background: var(--bg-card);
+}
+
+.meta-dropzone__hint {
+  text-align: center;
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding: 1rem;
+}
+
+.meta-dropzone__preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Champs */
+.meta-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.meta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.meta-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.meta-field label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.meta-field input,
+.meta-field select,
+.meta-field textarea {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.85rem;
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  color: var(--text-primary);
+  outline: none;
+  border-radius: 0;
+  width: 100%;
+  font-family: inherit;
+}
+
+.meta-field input:focus,
+.meta-field select:focus,
+.meta-field textarea:focus {
+  border-color: var(--accent-primary);
+}
+
+.meta-field textarea {
+  font-family: 'EB Garamond', serif;
+  resize: vertical;
+  min-height: 6rem;
+}
+
+.meta-modal__info {
+  background: rgba(164, 126, 59, 0.1);
+  border-left: 3px solid var(--accent-gold);
+  color: var(--text-secondary);
+  font-family: 'EB Garamond', serif;
+  font-size: 0.92rem;
+  padding: 0.65rem 1rem;
+}
+
+.meta-modal__error {
+  background: rgba(107, 29, 29, 0.1);
+  border-left: 3px solid var(--accent-burgundy);
+  color: var(--accent-burgundy);
+  font-family: 'EB Garamond', serif;
+  font-size: 0.95rem;
+  padding: 0.65rem 1rem;
+}
+
+.meta-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border-light);
+  padding-top: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 720px) {
+  .meta-modal__grid { grid-template-columns: 1fr; }
+  .meta-dropzone    { width: 100%; max-width: 220px; margin: 0 auto; }
+}
+
+/* ============================================================
+   FORMULAIRE ADD BOOK ENRICHI
+   ============================================================ */
+.add-book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.add-book-form__top {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.add-book-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+@media (max-width: 720px) {
+  .add-book-form__top { grid-template-columns: 1fr; }
+  .add-book-form__top .meta-dropzone { width: 100%; max-width: 220px; margin: 0 auto; }
+}

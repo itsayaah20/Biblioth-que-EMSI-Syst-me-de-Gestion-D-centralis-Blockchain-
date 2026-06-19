@@ -1,0 +1,37 @@
+# Dépendances
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Fichiers de build Truffle
+build/
+
+# Variables d'environnement — NE JAMAIS COMMITTER
+backend/.env
+frontend/.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# Divers
+.DS_Store
+dist/
+.cache/
+# Bases de données locales
+*.db
+*.sqlite
+*.sqlite3
+
+# OpenZeppelin
+.openzeppelin/
+
+# Editeurs
+.vscode/
+.idea/
+
+# Coverage / tests
+coverage/
+.nyc_output/frontend/.env.local

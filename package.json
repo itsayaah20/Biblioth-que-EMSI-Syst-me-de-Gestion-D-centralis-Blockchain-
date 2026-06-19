@@ -1,0 +1,15 @@
+{
+  "name": "library-dapp",
+  "version": "1.0.0",
+  "description": "Système de gestion de bibliothèque décentralisé sur Ethereum",
+  "scripts": {
+    "compile": "truffle compile",
+    "migrate": "truffle migrate --network development",
+    "test": "truffle test",
+    "reset": "truffle migrate --network development --reset"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^4.9.6",
+    "truffle": "^5.11.5"
+  }
+}
