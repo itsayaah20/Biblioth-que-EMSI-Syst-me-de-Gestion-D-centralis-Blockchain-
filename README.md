@@ -336,7 +336,6 @@ Ce projet est un prototype académique. Avant un passage en production, plusieur
 ## Auteurs
 
 - **Aya Belkhaouad**
-- **Zakaria Rahali**
 
 Encadré par **Dr. Ali Elksimi** — École Marocaine des Sciences de l'Ingénieur (EMSI), filière Cybersécurité & Infrastructures Réseaux, année universitaire 2025–2026.
 
